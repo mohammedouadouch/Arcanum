@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcanum - Gestionnaire de Mots de Passe</title>
+    <link rel="icon" href="logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="app-wrapper">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="logo.jpg" alt="Arcanum Logo" class="logo-icon-img">
+                    <h1 class="logo-text">Arcanum</h1>
+                </div>
+                <button class="btn-menu-toggle" id="menuToggle">☰</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="label">Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="passwords">
+                    <span class="icon">🔑</span>
+                    <span class="label">Mots de passe</span>
+                </button>
+                <button class="nav-item" data-view="generator">
+                    <span class="icon">🎲</span>
+                    <span class="label">Générateur</span>
+                </button>
+                <button class="nav-item" data-view="security">
+                    <span class="icon">🛡️</span>
+                    <span class="label">Sécurité</span>
+                </button>
+                <button class="nav-item" data-view="settings">
+                    <span class="icon">⚙️</span>
+                    <span class="label">Paramètres</span>
+                </button>
+                <button class="nav-item" data-view="about">
+                    <span class="icon">ℹ️</span>
+                    <span class="label">À propos</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-theme" id="themeBtn" title="Changer de thème">🎨</button>
+                <button class="btn-export" id="exportBtn" title="Exporter">📥</button>
+                <button class="btn-import" id="importBtn" title="Importer">📤</button>
+            </div>
+        </aside>
+
+        
+        <main class="main-container">
+            
+            <header class="header">
+                <div class="header-left">
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="page-subtitle">Bienvenue dans votre coffre-fort numérique</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Rechercher..." class="search-input">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn-add-password" id="addPasswordBtn">+ Ajouter</button>
+                </div>
+            </header>
+
+            
+            <div class="content-area">
+                
+                <section class="view active" id="dashboard-view">
+                    <div class="dashboard-grid">
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">🔑</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="totalPasswords">0</div>
+                                <div class="stat-label">Mots de passe</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="weakPasswords">0</div>
+                                <div class="stat-label">Faibles</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="strongPasswords">0</div>
+                                <div class="stat-label">Forts</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="daysActive">0</div>
+                                <div class="stat-label">Jours actif</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3>Force des mots de passe</h3>
+                            <div class="strength-chart" id="strengthChart"></div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>Catégories</h3>
+                            <div class="categories-chart" id="categoriesChart"></div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="activity-card">
+                        <h3>Activité récente</h3>
+                        <div class="activity-list" id="activityList">
+                            <p class="empty-message">Aucune activité récente</p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="view" id="passwords-view">
+                    <div class="view-header">
+                        <h2>Mes mots de passe</h2>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">Tous</button>
+                            <button class="filter-btn" data-filter="email">Email</button>
+                            <button class="filter-btn" data-filter="social">Réseaux</button>
+                            <button class="filter-btn" data-filter="work">Travail</button>
+                            <button class="filter-btn" data-filter="other">Autre</button>
+                        </div>
+                    </div>
+
+                    <div class="passwords-grid" id="passwordsGrid">
+                        <div class="empty-state">
+                            <div class="empty-icon">🔒</div>
+                            <p>Aucun mot de passe sauvegardé</p>
+                            <button class="btn-add-password" id="addPasswordBtn2">+ Ajouter un mot de passe</button>
+                        </div>
+                    </div>
+                </section>
+
+            
+                <section class="view" id="generator-view">
+                    <div class="generator-container">
+                        <h2>Générateur de mots de passe</h2>
+                        
+                        <div class="generator-display">
+                            <input type="text" id="generatedPassword" readonly class="generated-password">
+                            <button class="btn-copy" id="copyGeneratedBtn">📋 Copier</button>
+                            <button class="btn-regenerate" id="regenerateBtn">🔄 Générer</button>
+                        </div>
+
+                        <div class="generator-options">
+                            <div class="option-group">
+                                <label>
+                                    <input type="checkbox" id="genUppercase" checked> Majuscules (A-Z)
+                                </label>
+                            </div>
+                            <div class="option-group">
+                                <label>
+                                    <input type="checkbox" id="genLowercase" checked> Minuscules (a-z)
+                                </label>
+                            </div>
+                            <div class="option-group">
+                                <label>
+                                    <input type="checkbox" id="genNumbers" checked> Chiffres (0-9)
+                                </label>
+                            </div>
+                            <div class="option-group">
+                                <label>
+                                    <input type="checkbox" id="genSymbols" checked> Symboles (!@#$%)
+                                </label>
+                            </div>
+
+                            <div class="option-group full-width">
+                                <label>Longueur: <span id="lengthValue">16</span></label>
+                                <input type="range" id="passwordLength" min="8" max="32" value="16" class="slider">
+                            </div>
+                        </div>
+
+                        <div class="strength-indicator">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="generatorStrength"></div>
+                            </div>
+                            <span class="strength-text" id="generatorStrengthText">Moyen</span>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="view" id="security-view">
+                    <div class="security-container">
+                        <h2>Analyse de sécurité</h2>
+                        
+                        <div class="security-score">
+                            <div class="score-circle" id="securityScore">
+                                <div class="score-value">0%</div>
+                            </div>
+                            <div class="score-info">
+                                <h3>Score de sécurité</h3>
+                                <p id="scoreMessage">Ajoutez des mots de passe pour améliorer votre score</p>
+                            </div>
+                        </div>
+
+                        <div class="security-checks">
+                            <div class="check-item">
+                                <span class="check-icon">⚠️</span>
+                                <div class="check-content">
+                                    <h4>Mots de passe faibles</h4>
+                                    <p id="weakCount">0 mot(s) de passe faible(s)</p>
+                                </div>
+                            </div>
+
+                            <div class="check-item">
+                                <span class="check-icon">🔄</span>
+                                <div class="check-content">
+                                    <h4>Mots de passe réutilisés</h4>
+                                    <p id="duplicateCount">0 doublon(s) détecté(s)</p>
+                                </div>
+                            </div>
+
+                            <div class="check-item">
+                                <span class="check-icon">📅</span>
+                                <div class="check-content">
+                                    <h4>Mots de passe anciens</h4>
+                                    <p id="oldCount">0 mot(s) de passe ancien(s)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="view" id="settings-view">
+                    <div class="settings-container">
+                        <h2>Paramètres</h2>
+
+                        <div class="settings-section">
+                            <h3>Thème</h3>
+                            <div class="theme-selector">
+                                <button class="theme-option active" data-theme="default">
+                                    <div class="theme-preview default"></div>
+                                    <span>Défaut</span>
+                                </button>
+                                <button class="theme-option" data-theme="light">
+                                    <div class="theme-preview light"></div>
+                                    <span>Clair</span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Données</h3>
+                            <button class="btn-danger" id="clearAllBtn">🗑️ Effacer tous les mots de passe</button>
+                        </div>
+
+                        <div class="settings-section">
+                            <div class="settings-section">
+    <h3>À propos</h3>
+    <p>Arcanum v1.0 - Gestionnaire de Mots de Passe Sécurisé</p>
+    <p class="text-muted">Gestionnaire de mots de passe sécurisé et élégant.</p>
+    <p>🔒 Sécurité maximale garantie – vos données, votre confidentialité.</p>
+</div>
+
+                    </div>
+                </section>
+
+                
+                <section class="view about-view" id="about-view">
+  <div class="about-container">
+    <div class="about-header">
+      <h2 class="animated-title gradient-text">Bienvenue dans <span>Arcanum</span></h2>
+      <p class="animated-text">
+        Arcanum est bien plus qu'un simple gestionnaire de mots de passe —
+        c’est votre <strong>forteresse numérique</strong>, conçue pour protéger
+        votre vie en ligne avec une sécurité de niveau militaire et une
+        expérience utilisateur élégante et intuitive.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animated-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Sécurité Inégalée</h3>
+        <p>Un cryptage de pointe pour une tranquillité d'esprit absolue.</p>
+      </div>
+
+      <div class="feature-card animated-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Design Personnalisable</h3>
+        <p>Des thèmes sublimes pour une expérience à votre image.</p>
+      </div>
+
+      <div class="feature-card animated-card">
+        <div class="feature-icon">💡</div>
+        <h3>Intuitif et Puissant</h3>
+        <p>Une interface fluide, moderne, et un contrôle total à portée de main.</p>
+      </div>
+    </div>
+
+    <div class="creator-info animated-card">
+      <h3>Conçu avec Passion</h3>
+      <div class="creator-details">
+        <div class="avatar glow">
+  <img src="mohammed.jpeg" alt="Mohammed Ouadouch">
+</div>
+
+        <p class="creator-name">Mohammed Ouadouch</p>
+      </div>
+      <p class="creator-quote">
+        <em>"La sécurité numérique est un droit, pas un privilège. Mon objectif :
+        la rendre accessible, élégante et sans compromis."</em>
+      </p>
+
+<div class="social-links">
+		        <a href="https://mohammedouadouch.github.io/portfolio-v1.3/" target="_blank" title="Portfolio" class="social-link portfolio">
+		          <i class="fas fa-globe social-icon"></i>
+		        </a>
+	        <a href="https://github.com/mohammedouadouch" target="_blank" title="GitHub" class="social-link github">
+	          <i class="fab fa-github social-icon"></i>
+	        </a>
+	        <a href="https://www.instagram.com/mohammedouadouch_/" target="_blank" title="Instagram" class="social-link instagram">
+	          <i class="fab fa-instagram social-icon"></i>
+	        </a>
+	        <a href="#" target="_blank" title="LinkedIn" class="social-link linkedin">
+	          <i class="fab fa-linkedin-in social-icon"></i>
+	        </a>
+	        <a href="mailto:ouadouchmohamed862@gmail.com" class="social-link email">
+	          <i class="fas fa-envelope social-icon"></i>
+	        </a>
+	      </div>
+    </div>
+
+    <div class="tech-info animated-card">
+      <h3>Technologie de Pointe</h3>
+      <p class="tech-stack">
+        Ce projet illustre la puissance des technologies web modernes, construit avec :
+      </p>
+      <ul class="tech-list">
+        <li><strong>HTML5</strong> — Structure sémantique et robuste.</li>
+        <li><strong>CSS3</strong> — Design fluide et animations élégantes.</li>
+        <li><strong>JavaScript (ES6+)</strong> — Interactivité dynamique.</li>
+        <li><strong>PHP</strong> — Sécurité et logique serveur.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+    
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Ajouter un mot de passe</h2>
+                <button class="btn-close" id="closeModalBtn">✕</button>
+            </div>
+
+            <form id="passwordForm" class="password-form">
+                <div class="form-group">
+                    <label for="title">Titre *</label>
+                    <input type="text" id="title" required placeholder="ex: Gmail">
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Utilisateur/Email *</label>
+                    <input type="text" id="username" required placeholder="ex: user@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe *</label>
+                    <div class="password-input-group">
+                        <input type="password" id="password" required placeholder="Entrez le mot de passe">
+                        <button type="button" class="btn-toggle-password" id="togglePasswordBtn">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="url">URL (optionnel)</label>
+                    <input type="url" id="url" placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Catégorie</label>
+                    <select id="category">
+                        <option value="other">Autre</option>
+                        <option value="email">Email</option>
+                        <option value="social">Réseaux sociaux</option>
+                        <option value="work">Travail</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" placeholder="Ajouter des notes..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Annuler</button>
+                    <button type="submit" class="btn-primary" id="saveBtn">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('expanded');
+        });
+    </script>
+</body>
+</html>
